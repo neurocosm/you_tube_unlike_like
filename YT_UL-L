@@ -1,0 +1,59 @@
+async function clearLikedMusic() {
+  const delay = (ms) => new Promise((res) => setTimeout(res, ms));
+  let unlikedCount = 0;
+
+  console.log('Starting bulk unlike process...');
+
+  while (true) {
+    // Select all song rows currently in the viewport
+    const rows = Array.from(document.querySelectorAll('ytmusic-responsive-list-item-renderer'));
+
+    if (rows.length === 0) {
+      console.log('No track rows found on page.');
+      break;
+    }
+
+    let unlikedInBatch = 0;
+
+    for (const row of rows) {
+      const likeRenderer = row.querySelector('ytmusic-like-button-renderer');
+      if (!likeRenderer) continue;
+
+      // YouTube Music tracks the pressed/liked state in its custom Polymer element state
+      const isLiked = 
+        likeRenderer.getAttribute('like-status') === 'LIKE' ||
+        likeRenderer.likeStatus === 'LIKE' ||
+        likeRenderer.querySelector('button[aria-pressed="true"]');
+
+      if (isLiked) {
+        // Target the thumbs-up button (first button inside the renderer)
+        const thumbsUpBtn = likeRenderer.querySelector('button, #button');
+
+        if (thumbsUpBtn) {
+          thumbsUpBtn.click();
+          unlikedInBatch++;
+          unlikedCount++;
+          // Small delay between clicks to prevent network rate limits
+          await delay(250); 
+        }
+      }
+    }
+
+    console.log(`Unliked ${unlikedInBatch} tracks in this batch (Total: ${unlikedCount}).`);
+
+    if (unlikedInBatch === 0) {
+      console.log('No liked tracks visible. Scrolling down for more...');
+      const previousHeight = document.body.scrollHeight;
+      window.scrollTo(0, document.body.scrollHeight);
+      await delay(2000);
+
+      // Stop if scrolling doesn't load any more tracks
+      if (document.body.scrollHeight === previousHeight) {
+        console.log(`Finished clearing! Total unliked: ${unlikedCount}`);
+        break;
+      }
+    }
+  }
+}
+
+clearLikedMusic();
