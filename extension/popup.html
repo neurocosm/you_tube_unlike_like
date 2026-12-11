@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>YTM Unlike All</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" width="20" height="20" alt="">
+    <h1>Liked Songs Cleaner</h1>
+  </header>
+
+  <!-- Shown when the current tab isn't the Liked music page -->
+  <section id="wrong-page" hidden>
+    <p>Open your YouTube Music <strong>Liked music</strong> list to use this.</p>
+    <p class="hint" id="reload-hint" hidden>If it's already open, reload that tab once (needed right after installing).</p>
+    <button id="open-liked" class="primary">Open Liked music</button>
+  </section>
+
+  <!-- Shown on the Liked music page -->
+  <section id="controls" hidden>
+    <div id="confirm" hidden>
+      <p>This removes the like from <strong>every song</strong> in your Liked music list. YouTube has no way to undo this in bulk.</p>
+      <div class="row">
+        <button id="confirm-yes" class="danger">Unlike all</button>
+        <button id="confirm-no">Cancel</button>
+      </div>
+    </div>
+
+    <div id="main">
+      <div class="stats">
+        <div><span id="unliked">0</span><label>unliked</label></div>
+        <div><span id="failed">0</span><label>not confirmed</label></div>
+      </div>
+      <p id="message" class="message"></p>
+      <div class="row">
+        <button id="start" class="primary">Start</button>
+        <button id="stop" hidden>Stop</button>
+      </div>
+      <p class="hint">You can close this popup; it keeps going in the page. Keep the tab open.</p>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
