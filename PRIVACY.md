@@ -1,0 +1,39 @@
+# Privacy Policy: YouTube Music Liked Songs Cleaner
+
+_Last updated: December 11, 2026_
+
+This extension removes the like from songs in your YouTube Music "Liked music"
+list, because YouTube Music has no built-in way to clear that list.
+
+## What data it collects
+
+**None.** The extension does not collect, store, send, sell or share any data.
+
+- It makes **no network requests** of its own. The only traffic is what YouTube
+  Music itself sends when the extension presses the thumbs-up button on a song,
+  exactly as if you had clicked it.
+- It has **no servers, analytics, tracking or advertising**.
+- It **saves nothing**: no storage, cookies or history. The counts shown in the
+  popup exist only while the page is open and disappear when you close it.
+- It never reads your account details, passwords or anything outside the
+  Liked music list.
+
+## Permissions
+
+The extension asks for as little access as possible:
+
+| Access | Why |
+| --- | --- |
+| Runs on `https://music.youtube.com/*` only | To find the songs on your Liked music page and press their thumbs-up button. It does nothing until you press **Start** in the popup. |
+
+It requests no other permissions: not your browsing history, other websites,
+tabs, downloads or storage.
+
+## Changes
+
+If this policy changes, the new version will be published in this repository
+with an updated date.
+
+## Contact
+
+Questions can be raised as an issue on this project's GitHub repository.

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#e0312b"/>
+  <g fill="#fff">
+    <!-- cuff -->
+    <rect x="24" y="58" width="16" height="42" rx="4"/>
+    <!-- hand -->
+    <path d="M46 58 L62 30 C64 26 68 24 72 26 C76 28 77 32 76 36 L72 52 L96 52
+             C102 52 106 57 105 63 L100 90 C99 96 94 100 88 100 L46 100 Z"/>
+  </g>
+  <!-- strike-through: dark outline then white line -->
+  <line x1="22" y1="22" x2="106" y2="106" stroke="#e0312b" stroke-width="20" stroke-linecap="round"/>
+  <line x1="22" y1="22" x2="106" y2="106" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+</svg>
