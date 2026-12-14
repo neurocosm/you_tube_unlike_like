@@ -23,22 +23,32 @@ It comes in two forms:
 1. Open your Liked music list: <https://music.youtube.com/playlist?list=LM>.
    If that tab was already open before you installed the extension, reload it once.
 2. Click the extension icon, then **Start**, then **Unlike all** to confirm.
-3. Watch the count go up. You can close the popup; it keeps going as long as
-   the tab stays open. Press **Stop** at any time.
-4. When it says it's finished, reload the page. If any songs are left, run it again.
+3. Leave the tab open. You can close the popup; it keeps going. Press **Stop**
+   at any time.
+4. It works in passes. After each pass it reloads the page to see what YouTube
+   actually saved, then goes again, until it says **All done: your Liked music
+   list is empty**. You don't need to refresh or restart it yourself.
 
 ## How it works and how it stays safe
 
 - It only runs on `music.youtube.com` and only when you press Start on the
   Liked music page. If you navigate away it stops.
-- It presses each song's button **once** per run, then waits for YouTube to
-  confirm the song is no longer liked. It never clicks the same song twice, so
-  a slow page can't cause songs to be liked again.
+- It presses each song's button **once** per pass, then waits for the page to
+  show the song is no longer liked. It never clicks the same song twice in a
+  pass, so a slow page can't cause songs to be liked again.
+- YouTube updates the page right away but saves to its servers separately, and
+  sometimes quietly drops some unlikes. That's why one run used to miss songs.
+  So after each pass it waits a few seconds, reloads, and goes again. It stops
+  when no liked songs are left, after two passes in a row that make no
+  progress, or after 10 passes.
+- It paces itself: a short pause between songs, a 5-second break every 25
+  songs, and it slows down if YouTube stops responding.
 - It aims specifically at the **thumbs-up** button. If YouTube ever changes its
   layout and the extension presses thumbs-down by mistake, it undoes that one
   and stops immediately.
-- If YouTube stops confirming unlikes (usually rate limiting), it stops after 5
-  in a row and tells you to wait a few minutes.
+- If YouTube stops confirming unlikes (usually rate limiting), it waits 90
+  seconds, reloads and carries on. After 3 of those it stops and asks you to
+  try again later.
 - It scrolls to load more songs and waits up to 10 seconds for them, three
   times, before deciding the list is finished.
 
